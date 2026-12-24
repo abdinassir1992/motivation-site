@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <title>Daily Motivation Hub — Start Small. Stay Consistent.</title>
+  <meta name="theme-color" content="#0b1120" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E" />
+  <meta property="og:title" content="Daily Motivation Hub" />
+  <meta property="og:description" content="Start small. Stay consistent. Trust the process. A quote, three daily actions, and a quick boost — every day." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://abdinassir1992.github.io/motivation-site/" />
   <meta name="description" content="Simple reminders to keep you focused, patient, and grateful every day. Quotes, three daily actions, and a quick motivation boost." />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <style>
@@ -91,6 +97,21 @@ main{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:1.6rem 1.25rem 2.5
 footer{padding:1.6rem 1.25rem 2.4rem;border-top:1px solid var(--line);color:var(--faint);font-size:.9rem;text-align:center}
 @media(max-width:560px){.hero{padding:2rem 1.2rem}.card{padding:1.3rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.qotd{margin:1.5rem auto 0;max-width:640px;padding:1.1rem 1.4rem;border-radius:var(--radius);
+  background:rgba(245,200,107,.07);border:1px solid rgba(245,200,107,.3)}
+.qotd .label{font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.qotd .text{font-family:Georgia,serif;font-style:italic;font-size:1.18rem;line-height:1.55;margin-top:.45rem}
+.hero .btn-row{justify-content:center}
+.checklist{list-style:none;margin-top:.6rem;display:grid;gap:.55rem}
+.checklist label{display:flex;align-items:center;gap:.7rem;cursor:pointer;padding:.65rem .8rem;
+  border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:.96rem;transition:border-color .15s ease}
+.checklist label:hover{border-color:rgba(52,211,153,.45)}
+.checklist input{width:20px;height:20px;accent-color:var(--green-d);cursor:pointer;flex:none}
+.checklist label.done{border-color:rgba(52,211,153,.55);color:var(--ink)}
+.checklist label.done .what{text-decoration:line-through;text-decoration-color:var(--green)}
+.motivation-art{position:relative;overflow:hidden}
+.motivation-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
 <body>
@@ -112,7 +133,14 @@ footer{padding:1.6rem 1.25rem 2.4rem;border-top:1px solid var(--line);color:var(
       <p class="hero-sub">
         <strong>Tip for today:</strong> Choose one thing you’ve been delaying, and do it for just 10 minutes.
       </p>
-      <p class="small" style="margin-top:0.75rem;">
+      <div class="qotd">
+        <div class="label">☀️ Quote of the day</div>
+        <p class="text" id="quoteOfDay">Loading today’s quote…</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn" type="button" onclick="sharePage()">Share this page 📤</button>
+      </div>
+      <p class="small" style="margin-top:0.9rem;">
         Below you’ll find wisdom from Malcolm X, Martin Luther King Jr., and other legendary voices of motivation.
       </p>
     </section>
@@ -142,11 +170,12 @@ footer{padding:1.6rem 1.25rem 2.4rem;border-top:1px solid var(--line);color:var(
       <!-- Card 2: Daily Actions -->
       <article class="card">
         <h2>3 Daily Actions</h2>
-        <ul class="list">
-          <li><strong>Mind</strong> – Read 1 page of a book or a reminder.</li>
-          <li><strong>Body</strong> – Move for 5–10 minutes (walk, stretch, light exercise).</li>
-          <li><strong>Heart</strong> – Make du&#8217;a, or send a kind message to someone.</li>
-        </ul>
+        <div class="checklist" id="dailyChecklist">
+          <label><input type="checkbox" data-action="mind" /><span class="what"><strong>Mind</strong> – Read 1 page of a book or a reminder.</span></label>
+          <label><input type="checkbox" data-action="body" /><span class="what"><strong>Body</strong> – Move for 5–10 minutes (walk, stretch, light exercise).</span></label>
+          <label><input type="checkbox" data-action="heart" /><span class="what"><strong>Heart</strong> – Make du&#8217;a, or send a kind message to someone.</span></label>
+        </div>
+        <p class="small" id="checklistProgress">Tap each one when it’s done — it resets tomorrow.</p>
         <div class="badge-row">
           <span class="badge green">Consistency over perfection</span>
           <span class="badge">Small steps</span>
@@ -274,27 +303,27 @@ footer{padding:1.6rem 1.25rem 2.4rem;border-top:1px solid var(--line);color:var(
 
       <div class="motivation-gallery">
         <div class="motivation-item">
-          <div class="motivation-art art1" role="img" aria-label="Long road in the desert"></div>
+          <div class="motivation-art art1" role="img" aria-label="Long road in the desert"><img src="https://static.vecteezy.com/system/resources/thumbnails/056/782/363/small/golden-desert-road-stretching-to-horizon-at-sunrise-with-mountains-in-distance-and-open-sky-free-photo.jpg" alt="" loading="lazy" onerror="this.remove()" /></div>
           <div class="motivation-caption">The road is long, but you only walk it one step at a time.</div>
         </div>
 
         <div class="motivation-item">
-          <div class="motivation-art art2" role="img" aria-label="Boats on a calm mountain lake"></div>
+          <div class="motivation-art art2" role="img" aria-label="Boats on a calm mountain lake"><img src="https://backiee.com/static/wallpapers/456x257/333685.jpg" alt="" loading="lazy" onerror="this.remove()" /></div>
           <div class="motivation-caption">Calm moments refill your energy. Rest, then keep going.</div>
         </div>
 
         <div class="motivation-item">
-          <div class="motivation-art art3" role="img" aria-label="Curvy road through a forest"></div>
+          <div class="motivation-art art3" role="img" aria-label="Curvy road through a forest"><img src="https://static.vecteezy.com/system/resources/thumbnails/072/221/151/small/nature-background-nature-wallpaper-aerial-view-of-a-winding-road-through-a-dense-evergreen-forest-with-yellow-accents-free-photo.jpg" alt="" loading="lazy" onerror="this.remove()" /></div>
           <div class="motivation-caption">Success is not a straight line. Every curve teaches you something.</div>
         </div>
 
         <div class="motivation-item">
-          <div class="motivation-art art4" role="img" aria-label="Modern library full of books"></div>
+          <div class="motivation-art art4" role="img" aria-label="Modern library full of books"><img src="https://assets-global.website-files.com/61f0d826bee49f5cb680ac75/62077e9f785e03393d9dd83f_martin-adams-_OZCl4XcpRw-unsplash.jpg" alt="" loading="lazy" onerror="this.remove()" /></div>
           <div class="motivation-caption">Knowledge is power. One page a day can change your life.</div>
         </div>
 
         <div class="motivation-item">
-          <div class="motivation-art art5" role="img" aria-label="Tropical mountains and blue ocean"></div>
+          <div class="motivation-art art5" role="img" aria-label="Tropical mountains and blue ocean"><img src="https://www.papierpeintpanoramique.ch/media/catalog/product/cache/296967dd00486cb8867f6b6fbb192224/w/0/w02574-small.jpg" alt="" loading="lazy" onerror="this.remove()" /></div>
           <div class="motivation-caption">There is beauty waiting at the end of hard journeys. Don’t give up.</div>
         </div>
       </div>
@@ -333,6 +362,52 @@ footer{padding:1.6rem 1.25rem 2.4rem;border-top:1px solid var(--line);color:var(
     }
 
     document.getElementById("year").textContent = new Date().getFullYear();
+  
+    // Quote of the day: same quote all day, new one tomorrow.
+    (function () {
+      const now = new Date();
+      const start = new Date(now.getFullYear(), 0, 0);
+      const day = Math.floor((now - start) / 86400000);
+      document.getElementById("quoteOfDay").textContent = quotes[day % quotes.length];
+    })();
+
+    // Daily actions checklist: remembered for today, resets tomorrow.
+    (function () {
+      const key = "dmh-actions-" + new Date().toISOString().slice(0, 10);
+      let done = {};
+      try { done = JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) {}
+      const boxes = document.querySelectorAll("#dailyChecklist input");
+      const note = document.getElementById("checklistProgress");
+      function render() {
+        let count = 0;
+        boxes.forEach(b => {
+          b.checked = !!done[b.dataset.action];
+          b.closest("label").classList.toggle("done", b.checked);
+          if (b.checked) count++;
+        });
+        note.textContent = count === 3
+          ? "All 3 done today. Alhamdulillah — see you tomorrow. 🌱"
+          : count + " of 3 done today. Consistency over perfection.";
+      }
+      boxes.forEach(b => b.addEventListener("change", () => {
+        done[b.dataset.action] = b.checked;
+        try { localStorage.setItem(key, JSON.stringify(done)); } catch (e) {}
+        render();
+      }));
+      render();
+    })();
+
+    // Share button: native share sheet, clipboard fallback.
+    async function sharePage() {
+      const data = { title: "Daily Motivation Hub",
+        text: "Start small. Stay consistent. Trust the process.",
+        url: location.href };
+      try {
+        if (navigator.share) { await navigator.share(data); return; }
+        await navigator.clipboard.writeText(data.url);
+        alert("Link copied — share it with someone who needs it. 🌱");
+      } catch (e) { /* user cancelled */ }
+    }
   </script>
 </body>
 </html>
